@@ -1,66 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- ===== BOXICONS ===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Product Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
 
-        <!-- ===== CSS ===== -->
-        <link rel="stylesheet" href="assets/css/styles.css">
+<style>
 
-        <title>Responsive Ecommerce Website</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            
-        </header>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;;
+}
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home" id="home">
-                
-            </section>
+body{
+background:linear-gradient(120deg,#ff7a18,#32d2ff);
+color:white;
+}
 
-            <!--===== COLLECTION =====-->
-            <section class="collection section">
-                
-            </section>
+/* NAVBAR */
 
-            <!--===== FEATURED PRODUCTS =====-->
-            <section class="featured section" id="featured">
-                
-            </section>
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:10px 60px;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+position:relative;
+}
 
-            <!--===== OFFER =====-->
-            <section class="offer section">
-                
-            </section>
+/* LOGO IMAGE */
 
-            <!--===== NEW ARRIVALS =====-->
-            <section class="featured section" id="new">
-                
-            </section>
+.shape img{
+height:60px;
+}
 
-            <!--===== NEWSLETTER =====-->
-            <section class="newsletter section" id="suscribe">
-                
-            </section>
+/* CENTER BRAND TEXT */
 
-            <!--===== SPONSORS =====-->
-            <section class="sponsors section">
-                
-            </section>
-        </main>
+.logo{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+font-size:28px;
+font-weight:bold;
+}
 
-        <!--===== FOOTER =====-->
-        <footer class="footer section">
-            
-        </footer>
+.mark{
+color:#7a1fa2;   /* purple */
+}
 
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+.power{
+color:#ff2b2b;   /* red */
+margin-left:3px;
+}
+
+/* MENU */
+
+.navbar ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+font-size:16px;
+}
+
+/* HERO */
+
+.hero{
+height:70vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+animation:fadeIn 2s;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.hero button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:black;
+cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:60px;
+background:white;
+color:black;
+}
+
+.category-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.card img{
+width:100%;
+}
+
+.card h3{
+padding:10px;
+}
+
+.card p{
+padding:0 10px 15px;
+}
+
+/* ABOUT */
+
+.about{
+padding:60px;
+text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+background:black;
+color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+<script>
+
+window.addEventListener("scroll",function(){
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let position=card.getBoundingClientRect().top;
+let screen=window.innerHeight;
+
+if(position<screen-100){
+card.style.opacity="1";
+card.style.transform="translateY(0)";
+}
+
+});
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="shape">
+<img src="design.png" alt="design">
+</div>
+
+<div class="logo">
+<span class="mark">Mark</span><span class="power">Power</span>
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<h1>Discover Creative Products</h1>
+
+<p>Modern digital products with bright UI design</p>
+
+<button>Explore Products</button>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<h2>Categories</h2>
+
+<div class="category-container">
+
+<div class="card">
+<img src="https://picsum.photos/300/200">
+<h3>UI Kits</h3>
+<p>Modern UI design kits</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/301/200">
+<h3>Icons</h3>
+<p>Beautiful icon packs</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/302/200">
+<h3>Templates</h3>
+<p>Website templates</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/303/200">
+<h3>3D Assets</h3>
+<p>Creative 3D graphics</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<h2>About</h2>
+
+<p>We provide high quality creative products with modern UI and animations.</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 BrightStore</p>
+
+</footer>
+
+</body>
 </html>
